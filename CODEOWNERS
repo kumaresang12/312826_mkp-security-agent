@@ -1,0 +1,5 @@
+# CODEOWNERS file for MKP Security Agent
+# This file defines the default owners for all files in this repository
+
+# Top level ownership - all files
+* @Accenture-NEU/312826_engineering-mkpl-appr_Write
