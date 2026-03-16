@@ -1,0 +1,86 @@
+replicaCount: 1
+
+image:
+  repository: genaiagents.azurecr.io/genaiagents/security_agent 
+  tag: v1
+  pullPolicy: Always
+
+# -------------------------------------------------
+# Image Pull Secrets
+# -------------------------------------------------
+# Leave empty for public images
+# Add secret names for private registries
+imagePullSecrets:
+  - name: genai-cred
+# Example:
+# imagePullSecrets:
+#   - name: regcred
+
+# -------------------------------------------------
+# Service configuration
+# -------------------------------------------------
+service:
+  type: ClusterIP
+  port: 8000
+
+# -------------------------------------------------
+# Environment variables
+# -------------------------------------------------
+env:
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  OPENGREP_RULES_DIR: "rules"
+  APP_URL: "https://agentix.gvsmb.com"
+
+# -------------------------------------------------
+# External configuration
+# -------------------------------------------------
+config:
+  MCP_SERVER_URL: ""
+  MARKETPLACE_STATUS_URL: ""
+  SERVER_MODE: ""
+  AZURE_API_KEY: ""
+  AZURE_API_VERSION: ""
+  AZURE_LLM_NAME: ""
+  AZURE_LLM_URL: ""
+
+# -------------------------------------------------
+# Secrets (optional)
+# -------------------------------------------------
+secrets:
+  enabled: true
+  SCM_TOKEN: ""   # Optional global token (if required)
+
+# -------------------------------------------------
+# Resources
+# -------------------------------------------------
+resources:
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+
+# -------------------------------------------------
+# Probes
+# -------------------------------------------------
+livenessProbe:
+  enabled: true
+  path: /secagent/.well-known/agent.json
+  initialDelaySeconds: 30
+  periodSeconds: 20
+
+readinessProbe:
+  enabled: true
+  path: /secagent/.well-known/agent.json
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
+# -------------------------------------------------
+# Scheduling
+# -------------------------------------------------
+nodeSelector: {}
+tolerations: []
+affinity: {}
+

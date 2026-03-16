@@ -1,0 +1,20 @@
+global:
+  securityagent:
+    image: ###image###
+  config:
+    AZURE_API_KEY: 
+    AZURE_API_VERSION: 
+    AZURE_LLM_NAME: 
+    AZURE_LLM_URL: 
+    KEYCLOAK_CLIENT_ID: '###KEYCLOAK_CLIENT_ID###'
+    KEYCLOAK_CLIENT_SECRET: '###KEYCLOAK_CLIENT_SECRET###'
+    KEYCLOAK_REALM: '###KEYCLOAK_REALM###'
+    KEYCLOAK_BASE_URL: '###KEYCLOAK_BASE_URL###'
+    MYWD_IV: '###MYWD_IV###'
+    MYWD_KEY: '###MYWD_KEY###'
+    MCP_SERVER_URL: 
+    SERVER_MODE: production
+    MARKETPLACE_STATUS_URL: 
+    APP_URL:
+    LLM_CONFIG_API:
+    enable: true

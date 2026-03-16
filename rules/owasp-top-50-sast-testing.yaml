@@ -1,0 +1,155 @@
+rules:
+
+# ==================================================
+# 🔴 CRITICAL
+# ==================================================
+
+- id: owasp.sql.injection.python.concat
+  message: "Possible SQL Injection via string concatenation"
+  severity: CRITICAL
+  languages: [python]
+  metadata:
+    cwe: CWE-89
+    owasp: A03:2021-Injection
+  patterns:
+    - pattern: cursor.execute($Q)
+    - pattern-inside: |
+        $Q = $A + $B
+
+- id: owasp.command.injection.python.shell
+  message: "OS Command Injection (shell=True)"
+  severity: CRITICAL
+  languages: [python]
+  metadata:
+    cwe: CWE-78
+    owasp: A03:2021-Injection
+  pattern: subprocess.Popen($CMD, shell=True)
+
+- id: owasp.eval.python
+  message: "Remote Code Execution via eval"
+  severity: CRITICAL
+  languages: [python]
+  metadata:
+    cwe: CWE-95
+    owasp: A03:2021-Injection
+  pattern: eval($X)
+
+- id: owasp.insecure.deserialization.python
+  message: "Insecure deserialization using pickle"
+  severity: CRITICAL
+  languages: [python]
+  metadata:
+    cwe: CWE-502
+    owasp: A08:2021-Software Integrity Failures
+  pattern: pickle.loads($X)
+
+- id: owasp.hardcoded.secret.python
+  message: "Hardcoded secret detected"
+  severity: CRITICAL
+  languages: [python]
+  metadata:
+    cwe: CWE-798
+    owasp: A02:2021-Cryptographic Failures
+  pattern-regex: "(?i)(password|secret|api_key)\\s*=\\s*['\"][^'\"]{6,}['\"]"
+
+# ==================================================
+# 🟠 HIGH
+# ==================================================
+
+- id: owasp.ssrf.python
+  message: "Possible SSRF via user-controlled URL"
+  severity: HIGH
+  languages: [python]
+  metadata:
+    cwe: CWE-918
+    owasp: A10:2021-SSRF
+  patterns:
+    - pattern: requests.get($URL)
+    - pattern-inside: |
+        $URL = request.$X
+
+- id: owasp.path.traversal.python
+  message: "Path traversal via file access"
+  severity: HIGH
+  languages: [python]
+  metadata:
+    cwe: CWE-22
+    owasp: A01:2021-Broken Access Control
+  patterns:
+    - pattern: open($P)
+    - pattern-inside: |
+        $P = request.$X
+
+- id: owasp.weak.hash.md5
+  message: "Weak cryptographic hash (MD5)"
+  severity: HIGH
+  languages: [python]
+  metadata:
+    cwe: CWE-327
+    owasp: A02:2021-Cryptographic Failures
+  pattern: hashlib.md5($X)
+
+- id: owasp.unsafe.yaml.load
+  message: "Unsafe YAML deserialization"
+  severity: HIGH
+  languages: [python]
+  metadata:
+    cwe: CWE-502
+    owasp: A08:2021-Software Integrity Failures
+  patterns:
+    - pattern: yaml.load($X)
+    - pattern-not: yaml.load($X, Loader=yaml.SafeLoader)
+
+# ==================================================
+# 🟡 MEDIUM
+# ==================================================
+
+- id: owasp.open.redirect.js
+  message: "Open redirect"
+  severity: MEDIUM
+  languages: [javascript]
+  metadata:
+    cwe: CWE-601
+    owasp: A01:2021-Broken Access Control
+  pattern: window.location = $X
+
+- id: owasp.debug.enabled.python
+  message: "Debug mode enabled"
+  severity: MEDIUM
+  languages: [python]
+  metadata:
+    cwe: CWE-489
+    owasp: A05:2021-Security Misconfiguration
+  pattern: debug=True
+
+- id: owasp.exception.leak.python
+  message: "Exception stack trace exposed"
+  severity: MEDIUM
+  languages: [python]
+  metadata:
+    cwe: CWE-209
+    owasp: A04:2021-Insecure Design
+  pattern: traceback.print_exc()
+
+# ==================================================
+# 🔵 LOW
+# ==================================================
+
+- id: owasp.http.insecure
+  message: "Use of HTTP instead of HTTPS"
+  severity: LOW
+  languages: [python, javascript]
+  metadata:
+    cwe: CWE-319
+    owasp: A02:2021-Cryptographic Failures
+  pattern-regex: "http://[^\\s'\"]+"
+
+- id: owasp.debug.print
+  message: "Debug print statement"
+  severity: LOW
+  languages: [python]
+  metadata:
+    cwe: CWE-489
+    owasp: A05:2021-Security Misconfiguration
+  pattern: print($X)
+
