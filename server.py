@@ -42,21 +42,17 @@ if not APP_URL:
     raise RuntimeError("APP_URL must be set")
 
 # Public proxy path (Ingress / Gateway)
-PROXY_PATH = "/secagent"
+# PROXY_PATH = "/secagent"
 AGENT_BASE_PATH = "/"
+AGENT_PUBLIC_URL = os.getenv("APP_URL")
 
 # -------------------------------------------------
 # Agent Card
 # -------------------------------------------------
 def get_agent_card() -> AgentCard:
-    """
-    IMPORTANT FIX:
-    Your A2A SDK version does NOT support streaming.
-    So streaming MUST be disabled.
-    """
 
     capabilities = AgentCapabilities(
-        streaming=True,   # ✅ FIX: Disable streaming
+        streaming=True,
         pushNotifications=False,
     )
 
@@ -69,7 +65,7 @@ def get_agent_card() -> AgentCard:
         tags=["security", "sast", "a2a"],
     )
 
-    full_url = f"{APP_URL}{PROXY_PATH}{AGENT_BASE_PATH}"
+    full_url = f"{AGENT_PUBLIC_URL}{AGENT_BASE_PATH}"
 
     return AgentCard(
         name="Security agent Validator",
