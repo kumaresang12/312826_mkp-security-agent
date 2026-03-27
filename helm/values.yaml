@@ -1,8 +1,26 @@
+global:
+  securityagent:
+    image: "###securityagent###"
+  config:
+    AZURE_API_KEY: "###AZURE_API_KEY###"
+    AZURE_API_VERSION: "###AZURE_API_VERSION###"
+    AZURE_LLM_NAME: "###AZURE_LLM_NAME###"
+    AZURE_LLM_URL: "###AZURE_LLM_URL###"
+    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
+    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
+    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
+    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
+    MYWD_IV: "###MYWD_IV###"
+    MYWD_KEY: "###MYWD_KEY###"
+    MCP_SERVER_URL: "###MCP_SERVER_URL###"
+    MARKETPLACE_STATUS_URL: "###MARKETPLACE_STATUS_URL###"
+    LLM_CONFIG_API: "###LLM_CONFIG_API###"
+
 replicaCount: 1
 
 image:
-  repository: genaiagents.azurecr.io/genaiagents/security_agent 
-  tag: v1
+  repository: 
+  tag:
   pullPolicy: Always
 
 # -------------------------------------------------
@@ -30,15 +48,14 @@ env:
   HOST: "0.0.0.0"
   PORT: "8000"
   OPENGREP_RULES_DIR: "rules"
-  APP_URL: "https://agentix.gvsmb.com"
 
 # -------------------------------------------------
 # External configuration
 # -------------------------------------------------
 config:
+  enable: true
   MCP_SERVER_URL: ""
   MARKETPLACE_STATUS_URL: ""
-  SERVER_MODE: ""
   AZURE_API_KEY: ""
   AZURE_API_VERSION: ""
   AZURE_LLM_NAME: ""
