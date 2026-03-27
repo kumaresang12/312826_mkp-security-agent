@@ -8,7 +8,6 @@ data:
   OPENGREP_RULES_DIR: {{ .Values.env.OPENGREP_RULES_DIR | quote }}
   MCP_SCM_URL: {{.Values.global.config.MCP_SCM_URL | quote }}
   MARKETPLACE_STATUS_URL: {{.Values.global.config.MARKETPLACE_STATUS_URL | quote }}
-  APP_URL: {{.Values.global.config.APP_URL | quote }}
   AZURE_API_KEY: {{.Values.global.config.AZURE_API_KEY | quote }}
   AZURE_API_VERSION: {{.Values.global.config.AZURE_API_VERSION | quote }}
   AZURE_LLM_NAME: {{.Values.global.config.AZURE_LLM_NAME | quote }}
