@@ -33,7 +33,7 @@ class LLMConfig:
 # -------------------------------------------------
 
 async def fetch_llm_config() -> LLMConfig:
-    url = f"{os.getenv('APP_URL')}/{os.getenv('LLM_CONFIG_API')}"
+    url = os.getenv("LLM_CONFIG_API")
 
     headers = {
         "accept": "application/json",
