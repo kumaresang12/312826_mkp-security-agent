@@ -82,13 +82,13 @@ resources:
 # -------------------------------------------------
 livenessProbe:
   enabled: true
-  path: /secagent/.well-known/agent.json
+  path: .well-known/agent.json
   initialDelaySeconds: 30
   periodSeconds: 20
 
 readinessProbe:
   enabled: true
-  path: /secagent/.well-known/agent.json
+  path: .well-known/agent.json
   initialDelaySeconds: 15
   periodSeconds: 10
 
