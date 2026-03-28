@@ -91,5 +91,6 @@ jobs:
           "global.config.AZURE_LLM_NAME": "${{ secrets.AZURE_LLM_NAME }}",
           "global.config.AZURE_LLM_URL": "${{ secrets.AZURE_LLM_URL }}",
           "global.config.MCP_SCM_URL": "${{ secrets.MCP_SCM_URL }}",
-          "global.config.SERVER_MODE": "${{ secrets.SERVER_MODE }}"
+          "global.config.SERVER_MODE": "${{ secrets.SERVER_MODE }}",
+          "global.config.LLM_CONFIG_API": "${{ secrets.LLM_CONFIG_API}}"
         }
