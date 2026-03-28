@@ -7,7 +7,7 @@ data:
   PORT: {{ .Values.env.PORT | quote }}
   OPENGREP_RULES_DIR: {{ .Values.env.OPENGREP_RULES_DIR | quote }}
   MCP_SCM_URL: {{.Values.global.config.MCP_SCM_URL | quote }}
-  MARKETPLACE_STATUS_URL: "{{- .Values.global.config.HOST }}/riai/marketplace-api/validator_status"
+  MARKETPLACE_STATUS_URL: "{{- .Values.global.config.HOST }}-api/validator_status"
   AZURE_API_KEY: {{.Values.global.config.AZURE_API_KEY | quote }}
   AZURE_API_VERSION: {{.Values.global.config.AZURE_API_VERSION | quote }}
   AZURE_LLM_NAME: {{.Values.global.config.AZURE_LLM_NAME | quote }}
