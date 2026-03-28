@@ -12,3 +12,4 @@ global:
     KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
     MCP_SCM_URL: "###MCP_SCM_URL###"
     LLM_CONFIG_API: "###LLM_CONFIG_API###"
+    HOST: "###HOST###"
