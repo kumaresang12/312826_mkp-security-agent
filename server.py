@@ -114,7 +114,7 @@ def build_server() -> FastAPI:
     root.middleware("http")(jwt_introspection_middleware)
 
     # Mount A2A agent UNDER /secagent
-    root.mount(PROXY_PATH, a2a_app)
+    root.mount(AGENT_BASE_PATH, a2a_app)
 
     return root
 
@@ -135,4 +135,3 @@ if __name__ == "__main__":
         proxy_headers=True,
         forwarded_allow_ips="*",
     )
-
