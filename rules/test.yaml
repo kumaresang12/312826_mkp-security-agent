@@ -1,0 +1,7 @@
+rules:
+  - id: test-hardcoded-password
+    languages: [python]
+    message: Hardcoded password detected
+    severity: ERROR
+    pattern: password = ".*"
+
