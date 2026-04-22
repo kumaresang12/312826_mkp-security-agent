@@ -12,13 +12,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PATH="/usr/local/bin:${PATH}"
 
 # -----------------------------
-# System dependencies (minimal)
+# System dependencies + security updates
 # -----------------------------
-RUN apt-get update && apt-get install -y \
-    curl \
-    ca-certificates \
-    git \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get install -y --no-install-recommends \
+        curl \
+        ca-certificates \
+        git && \
+    apt-get install -y --only-upgrade openssl libssl3 libssl-dev || true && \
+    rm -rf /var/lib/apt/lists/*
 
 # -----------------------------
 # Install OpenGrep (pinned, stable)
@@ -53,15 +56,10 @@ COPY rules rules
 COPY app app
 COPY auth auth
 
-# Fix permissions
 RUN chown -R app:app /app
 
 USER app
 
-# -----------------------------
-# Runtime
-# -----------------------------
 EXPOSE 8000
 
 CMD ["python", "server.py"]
-
