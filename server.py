@@ -11,7 +11,7 @@ from a2a.types import (
     SecurityScheme,
     HTTPAuthSecurityScheme,
 )
-from a2a.server.request_handlers.default_request_handler import DefaultRequestHandler
+from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.server.events import InMemoryQueueManager
 from a2a.server.apps.jsonrpc.fastapi_app import A2AFastAPIApplication
