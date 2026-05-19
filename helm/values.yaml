@@ -1,24 +1,8 @@
-global:
-  securityagent:
-    image: "###securityagent###"
-  config:
-    AZURE_API_KEY: "###AZURE_API_KEY###"
-    AZURE_API_VERSION: "###AZURE_API_VERSION###"
-    AZURE_LLM_NAME: "###AZURE_LLM_NAME###"
-    AZURE_LLM_URL: "###AZURE_LLM_URL###"
-    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
-    MCP_SERVER_URL: "###MCP_SERVER_URL###"
-    MARKETPLACE_STATUS_URL: "###MARKETPLACE_STATUS_URL###"
-    LLM_CONFIG_API: "###LLM_CONFIG_API###"
-
 replicaCount: 1
 
 image:
-  repository: 
-  tag:
+  repository: reinvention-ai/security-agent
+  tag: latest
   pullPolicy: Always
 
 # -------------------------------------------------
@@ -42,22 +26,26 @@ service:
 # -------------------------------------------------
 # Environment variables
 # -------------------------------------------------
+# Static environment variables (hardcoded, same across all environments)
 env:
   HOST: "0.0.0.0"
   PORT: "8000"
   OPENGREP_RULES_DIR: "rules"
 
-# -------------------------------------------------
-# External configuration
-# -------------------------------------------------
-config:
-  enable: true
-  MCP_SERVER_URL: ""
-  MARKETPLACE_STATUS_URL: ""
+# Dynamic configuration (populated by CI/CD from SSM, GitHub vars, etc.)
+# These values are resolved at deploy time from deploy/values.yaml
+dynamicEnv:
   AZURE_API_KEY: ""
   AZURE_API_VERSION: ""
   AZURE_LLM_NAME: ""
   AZURE_LLM_URL: ""
+  KEYCLOAK_CLIENT_ID: ""
+  KEYCLOAK_CLIENT_SECRET: ""
+  KEYCLOAK_REALM: ""
+  KEYCLOAK_BASE_URL: ""
+  MCP_SCM_URL: ""
+  LLM_CONFIG_API: ""
+  APP_URL: ""
 
 # -------------------------------------------------
 # Secrets (optional)
@@ -82,13 +70,13 @@ resources:
 # -------------------------------------------------
 livenessProbe:
   enabled: true
-  path: .well-known/agent.json
+  path: /.well-known/agent.json
   initialDelaySeconds: 30
   periodSeconds: 20
 
 readinessProbe:
   enabled: true
-  path: .well-known/agent.json
+  path: /.well-known/agent.json
   initialDelaySeconds: 15
   periodSeconds: 10
 
@@ -99,3 +87,26 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 
+# -------------------------------------------------
+# Autoscaling (HPA)
+# -------------------------------------------------
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# -------------------------------------------------
+# Pod Disruption Budget
+# -------------------------------------------------
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+  # maxUnavailable: 1  # Use either minAvailable or maxUnavailable
+
+# -------------------------------------------------
+# Network Policy
+# -------------------------------------------------
+networkPolicy:
+  enabled: false
