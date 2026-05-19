@@ -46,6 +46,7 @@ dynamicEnv:
   MCP_SCM_URL: ""
   LLM_CONFIG_API: ""
   APP_URL: ""
+  SERVER_MODE: ""
 
 # -------------------------------------------------
 # Secrets (optional)

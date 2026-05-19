@@ -27,7 +27,7 @@ values:
   KEYCLOAK_CLIENT_SECRET: "ssm:///${ENVIRONMENT}/riai/marketplace/keycloak/backend_client_secret"
   KEYCLOAK_REALM:         "ssm:///${ENVIRONMENT}/riai/keycloak/realm_name"
   KEYCLOAK_BASE_URL:      "ssm:///${ENVIRONMENT}/riai/keycloak/external_url"
-  HOST:                   "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
+  APP_URL:                "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
   
   # ── From GitHub Secrets ────────────────────────────────────────────
   # Pattern: "secret://<SECRET_NAME>"
@@ -55,7 +55,7 @@ localDefaults:
   KEYCLOAK_CLIENT_SECRET: "local-secret"
   KEYCLOAK_REALM: "riai"
   KEYCLOAK_BASE_URL: "http://localhost:8080"
-  HOST: "http://localhost:8000"
+  APP_URL: "http://localhost:8000"
   AZURE_API_KEY: "local-api-key"
   AZURE_API_VERSION: "2024-02-01"
   AZURE_LLM_NAME: "gpt-4"
