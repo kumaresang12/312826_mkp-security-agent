@@ -68,7 +68,7 @@ dynamicEnv:
 # Secrets (optional)
 # -------------------------------------------------
 secrets:
-  enabled: true
+  enabled: false
   SCM_TOKEN: ""   # Optional global token (if required)
 
 # -------------------------------------------------
@@ -86,13 +86,13 @@ resources:
 # Probes
 # -------------------------------------------------
 livenessProbe:
-  enabled: true
+  enabled: false
   path: /.well-known/agent-card.json
   initialDelaySeconds: 30
   periodSeconds: 20
 
 readinessProbe:
-  enabled: true
+  enabled: false
   path: /.well-known/agent-card.json
   initialDelaySeconds: 15
   periodSeconds: 10
