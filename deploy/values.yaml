@@ -33,13 +33,13 @@ values:
   # Pattern: "secret://<SECRET_NAME>"
   # These are sensitive values stored in GitHub Secrets
   
-  AZURE_API_KEY:      "secret://AZURE_API_KEY"
-  AZURE_API_VERSION:  "secret://AZURE_API_VERSION"
-  AZURE_LLM_NAME:     "secret://AZURE_LLM_NAME"
-  AZURE_LLM_URL:      "secret://AZURE_LLM_URL"
-  MCP_SCM_URL:        "secret://MCP_SCM_URL"
-  SERVER_MODE:        "secret://SERVER_MODE"
-  LLM_CONFIG_API:     "secret://LLM_CONFIG_API"
+  AZURE_API_KEY:      "secret://MKP_AZURE_API_KEY"
+  AZURE_API_VERSION:  "secret://MKP_AZURE_API_VERSION"
+  AZURE_LLM_NAME:     "secret://MKP_AZURE_LLM_NAME"
+  AZURE_LLM_URL:      "secret://MKP_AZURE_LLM_URL"
+  MCP_SCM_URL:        "secret://MKP_SCM_MCP_URL"
+  SERVER_MODE:        "secret://MKP_SERVER_MODE"
+  LLM_CONFIG_API:     "secret://MKP_LLM_CONFIG_API"
   
   # ── From workflow environment ──────────────────────────────────────
   # Pattern: "env://<ENV_VAR_NAME>"
