@@ -1,17 +1,15 @@
+{{- if .Values.configmap.create }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ include "security-agent.fullname" . }}
 data:
-  # Static environment variables
-  {{- range $key, $value := .Values.env }}
+{{- $configKeys := keys .Values.global.config }}
+{{- range $key, $value := .Values.env }}
+  {{- if has $key $configKeys }}
   {{ $key }}: {{ $value | quote }}
   {{- end }}
-  # Dynamic environment variables (resolved at deploy time)
-  {{- range $key, $value := .Values.dynamicEnv }}
-  {{- if $value }}
-  {{ $key }}: {{ $value | quote }}
-  {{- end }}
-  {{- end }}
+{{- end }}
   # Computed values
-  MARKETPLACE_STATUS_URL: "{{ .Values.dynamicEnv.APP_URL }}/api/validator_status"
+  MARKETPLACE_STATUS_URL: "{{ .Values.config.HOST }}/api/validator_status"
+{{- end }}
