@@ -1,18 +1,18 @@
 global:
   securityagent:
-    image: "###securityagent###"
+    image: ""
   config:
-    AZURE_API_KEY: "###AZURE_API_KEY###"
-    AZURE_API_VERSION: "###AZURE_API_VERSION###"
-    AZURE_LLM_NAME: "###AZURE_LLM_NAME###"
-    AZURE_LLM_URL: "###AZURE_LLM_URL###"
-    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
-    MCP_SCM_URL: "###MCP_SCM_URL###"
-    LLM_CONFIG_API: "###LLM_CONFIG_API###"
-    HOST: "###HOST###"
+    AZURE_API_KEY: ""
+    AZURE_API_VERSION: ""
+    AZURE_LLM_NAME: ""
+    AZURE_LLM_URL: ""
+    KEYCLOAK_CLIENT_ID: ""
+    KEYCLOAK_CLIENT_SECRET: ""
+    KEYCLOAK_REALM: ""
+    KEYCLOAK_BASE_URL: ""
+    MCP_SCM_URL: ""
+    LLM_CONFIG_API: ""
+    HOST: ""
 
 replicaCount: 1
 
@@ -52,19 +52,6 @@ env:
 # These values are resolved at deploy time from deploy/values.yaml
 configmap:
   create: true
-dynamicEnv:
-  AZURE_API_KEY: ""
-  AZURE_API_VERSION: ""
-  AZURE_LLM_NAME: ""
-  AZURE_LLM_URL: ""
-  KEYCLOAK_CLIENT_ID: ""
-  KEYCLOAK_CLIENT_SECRET: ""
-  KEYCLOAK_REALM: ""
-  KEYCLOAK_BASE_URL: ""
-  MCP_SCM_URL: ""
-  LLM_CONFIG_API: ""
-  APP_URL: ""
-  SERVER_MODE: ""
 
 # -------------------------------------------------
 # Secrets (optional)
