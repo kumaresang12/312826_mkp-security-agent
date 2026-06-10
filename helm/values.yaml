@@ -50,7 +50,7 @@ env:
 
 # Dynamic configuration (populated by CI/CD from SSM, GitHub vars, etc.)
 # These values are resolved at deploy time from deploy/values.yaml
-config:
+configmap:
   create: true
 dynamicEnv:
   AZURE_API_KEY: ""
