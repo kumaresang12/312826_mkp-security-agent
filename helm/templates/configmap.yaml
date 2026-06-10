@@ -11,5 +11,5 @@ data:
   {{- end }}
 {{- end }}
   # Computed values
-  MARKETPLACE_STATUS_URL: "{{ .Values.config.HOST }}/api/validator_status"
+  MARKETPLACE_STATUS_URL: "{{ .Values.global.config.HOST }}/api/validator_status"
 {{- end }}
