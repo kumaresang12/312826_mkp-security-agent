@@ -27,7 +27,7 @@ values:
   KEYCLOAK_CLIENT_SECRET: "ssm:///${ENVIRONMENT}/riai/marketplace/keycloak/backend_client_secret"
   KEYCLOAK_REALM:         "ssm:///${ENVIRONMENT}/riai/keycloak/realm_name"
   KEYCLOAK_BASE_URL:      "ssm:///${ENVIRONMENT}/riai/keycloak/external_url"
-  APP_URL:                "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
+  HOST:                "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
   
   # ── From GitHub Secrets ────────────────────────────────────────────
   # Pattern: "secret://<SECRET_NAME>"
