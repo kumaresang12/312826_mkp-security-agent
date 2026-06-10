@@ -22,15 +22,15 @@ image:
 dynamicEnv:
   # Azure LLM configuration
   AZURE_API_KEY: ""
-  AZURE_API_VERSION: "2024-02-01"
-  AZURE_LLM_NAME: "gpt-4"
+  AZURE_API_VERSION: ""
+  AZURE_LLM_NAME: ""
   AZURE_LLM_URL: ""
   # Keycloak authentication
   KEYCLOAK_CLIENT_ID: ""
   KEYCLOAK_CLIENT_SECRET: ""
-  KEYCLOAK_REALM: "riai"
+  KEYCLOAK_REALM: ""
   KEYCLOAK_BASE_URL: ""
   # MCP and external services
   MCP_SCM_URL: ""
   LLM_CONFIG_API: ""
-  APP_URL: ""
+  HOST: ""
