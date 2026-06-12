@@ -19,7 +19,7 @@ spec:
 
       containers:
         - name: security-agent
-          image: "{{ default .Values.global.securityagent.image }}"
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
 
           ports:

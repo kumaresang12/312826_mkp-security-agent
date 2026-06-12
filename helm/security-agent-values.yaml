@@ -1,15 +1,36 @@
-global:
-  securityagent:
-    image: "###securityagent###"
-  config:
-    AZURE_API_KEY: "###AZURE_API_KEY###"
-    AZURE_API_VERSION: "###AZURE_API_VERSION###"
-    AZURE_LLM_NAME: "###AZURE_LLM_NAME###"
-    AZURE_LLM_URL: "###AZURE_LLM_URL###"
-    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
-    MCP_SCM_URL: "###MCP_SCM_URL###"
-    LLM_CONFIG_API: "###LLM_CONFIG_API###"
-    HOST: "###HOST###"
+# =============================================================================
+# Security Agent - Custom Values File
+# =============================================================================
+# This file documents the expected values structure for the Security Agent.
+# 
+# In the new build-once-deploy-many approach:
+# - Static values are defined in values.yaml
+# - Dynamic values are resolved at deploy time from deploy/values.yaml
+# - The deploy workflow merges resolved values into a Helm override file
+#
+# This file is kept for reference and local development testing.
+# =============================================================================
+
+# Image configuration (overridden by deploy workflow)
+image:
+  repository: reinvention-ai/security-agent
+  tag: latest
+  pullPolicy: Always
+
+# Dynamic environment configuration
+# These values are resolved at deploy time from SSM and GitHub Secrets
+dynamicEnv:
+  # Azure LLM configuration
+  AZURE_API_KEY: ""
+  AZURE_API_VERSION: ""
+  AZURE_LLM_NAME: ""
+  AZURE_LLM_URL: ""
+  # Keycloak authentication
+  KEYCLOAK_CLIENT_ID: ""
+  KEYCLOAK_CLIENT_SECRET: ""
+  KEYCLOAK_REALM: ""
+  KEYCLOAK_BASE_URL: ""
+  # MCP and external services
+  MCP_SCM_URL: ""
+  LLM_CONFIG_API: ""
+  HOST: ""
