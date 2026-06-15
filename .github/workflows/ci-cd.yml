@@ -29,7 +29,7 @@ on:
     inputs:
       version-override:
         description: 'Override version (leave empty for auto)'
-        required: true
+        required: false
         type: string
 
   repository_dispatch:
