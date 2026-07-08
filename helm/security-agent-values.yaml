@@ -2,10 +2,6 @@ global:
   securityagent:
     image: "###securityagent###"
   config:
-    AZURE_API_KEY: "###AZURE_API_KEY###"
-    AZURE_API_VERSION: "###AZURE_API_VERSION###"
-    AZURE_LLM_NAME: "###AZURE_LLM_NAME###"
-    AZURE_LLM_URL: "###AZURE_LLM_URL###"
     KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
     KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
     KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
