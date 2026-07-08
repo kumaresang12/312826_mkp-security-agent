@@ -9,3 +9,5 @@ global:
     MCP_SCM_URL: "###MCP_SCM_URL###"
     LLM_CONFIG_API: "###LLM_CONFIG_API###"
     HOST: "###HOST###"
+    LITELLM_URL: "###LITELLM_URL###"
+    LITELLM_KEY: "###LITELLM_KEY###"
