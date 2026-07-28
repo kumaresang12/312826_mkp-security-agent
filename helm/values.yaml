@@ -63,7 +63,7 @@ configmap:
 # Secrets (optional)
 # -------------------------------------------------
 secrets:
-  enabled: true
+  create: true
 
 # -------------------------------------------------
 # Resources
