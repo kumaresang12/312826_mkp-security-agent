@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "common.configmapName" . }}
+  name: {{ include "security-agent.fullname" . }}
   {{- with .Values.configmap.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
