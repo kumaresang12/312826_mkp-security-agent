@@ -2,10 +2,6 @@ global:
   securityagent:
     image: ""
   config:
-    AZURE_API_KEY: ""
-    AZURE_API_VERSION: ""
-    AZURE_LLM_NAME: ""
-    AZURE_LLM_URL: ""
     KEYCLOAK_CLIENT_ID: ""
     KEYCLOAK_CLIENT_SECRET: ""
     KEYCLOAK_REALM: ""
@@ -52,6 +48,18 @@ env:
 # These values are resolved at deploy time from deploy/values.yaml
 configmap:
   create: true
+  # The name of the configmap to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: security-agent-env
+  setImmutable: false
+  # Annotations to add to the configmap
+  annotations: {}
+  configmapFromValues:
+    enabled: true
+  configmapContents:
+  MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
+  SERVER_MODE:  "production"
+  LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
 
 # -------------------------------------------------
 # Secrets (optional)
