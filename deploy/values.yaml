@@ -27,19 +27,11 @@ values:
   KEYCLOAK_CLIENT_SECRET: "ssm:///${ENVIRONMENT}/riai/marketplace/keycloak/backend_client_secret"
   KEYCLOAK_REALM:         "ssm:///${ENVIRONMENT}/riai/keycloak/realm_name"
   KEYCLOAK_BASE_URL:      "ssm:///${ENVIRONMENT}/riai/keycloak/external_url"
-  APP_URL:                   "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
+  APP_URL:                "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
   
   # ── From GitHub Secrets ────────────────────────────────────────────
   # Pattern: "secret://<SECRET_NAME>"
   # These are sensitive values stored in GitHub Secrets
-  
-  AZURE_API_KEY:      "secret://MKP_AZURE_API_KEY"
-  AZURE_API_VERSION:  "secret://MKP_AZURE_API_VERSION"
-  AZURE_LLM_NAME:     "secret://MKP_AZURE_LLM_NAME"
-  AZURE_LLM_URL:      "secret://MKP_AZURE_LLM_URL"
-  MCP_SCM_URL:        "secret://MKP_SCM_MCP_URL"
-  SERVER_MODE:        "secret://MKP_SERVER_MODE"
-  LLM_CONFIG_API:     "secret://MKP_LLM_CONFIG_API"
   
   # ── From workflow environment ──────────────────────────────────────
   # Pattern: "env://<ENV_VAR_NAME>"
@@ -56,10 +48,6 @@ localDefaults:
   KEYCLOAK_REALM: "riai"
   KEYCLOAK_BASE_URL: "http://localhost:8080"
   APP_URL: "http://localhost:8000"
-  AZURE_API_KEY: "local-api-key"
-  AZURE_API_VERSION: "2024-02-01"
-  AZURE_LLM_NAME: "gpt-4"
-  AZURE_LLM_URL: "http://localhost:1234"
   MCP_SCM_URL: "http://localhost:8081"
   SERVER_MODE: "development"
   LLM_CONFIG_API: "http://localhost:8082"
