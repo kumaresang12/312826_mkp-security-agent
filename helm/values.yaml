@@ -1,14 +1,12 @@
 global:
   securityagent:
     image: ""
-  config:
+  config: {}
+  secrets:
     KEYCLOAK_CLIENT_ID: ""
     KEYCLOAK_CLIENT_SECRET: ""
     KEYCLOAK_REALM: ""
     KEYCLOAK_BASE_URL: ""
-    MCP_SCM_URL: ""
-    LLM_CONFIG_API: ""
-    APP_URL: ""
 
 replicaCount: 1
 
@@ -57,16 +55,15 @@ configmap:
   configmapFromValues:
     enabled: true
   configmapContents:
-  MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
-  SERVER_MODE:  "production"
-  LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
+    MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
+    SERVER_MODE:  "production"
+    LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
 
 # -------------------------------------------------
 # Secrets (optional)
 # -------------------------------------------------
 secrets:
-  enabled: false
-  SCM_TOKEN: ""   # Optional global token (if required)
+  enabled: true
 
 # -------------------------------------------------
 # Resources
