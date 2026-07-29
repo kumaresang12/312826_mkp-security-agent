@@ -1,24 +1,18 @@
 global:
   securityagent:
-    image: "###securityagent###"
-  config:
-    AZURE_API_KEY: "###AZURE_API_KEY###"
-    AZURE_API_VERSION: "###AZURE_API_VERSION###"
-    AZURE_LLM_NAME: "###AZURE_LLM_NAME###"
-    AZURE_LLM_URL: "###AZURE_LLM_URL###"
-    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
-    MCP_SERVER_URL: "###MCP_SERVER_URL###"
-    MARKETPLACE_STATUS_URL: "###MARKETPLACE_STATUS_URL###"
-    LLM_CONFIG_API: "###LLM_CONFIG_API###"
+    image: ""
+  config: {}
+  secrets:
+    KEYCLOAK_CLIENT_ID: ""
+    KEYCLOAK_CLIENT_SECRET: ""
+    KEYCLOAK_REALM: ""
+    KEYCLOAK_BASE_URL: ""
 
 replicaCount: 1
 
 image:
-  repository: 
-  tag:
+  repository: reinvention-ai/security-agent
+  tag: latest
   pullPolicy: Always
 
 # -------------------------------------------------
@@ -42,53 +36,58 @@ service:
 # -------------------------------------------------
 # Environment variables
 # -------------------------------------------------
+# Static environment variables (hardcoded, same across all environments)
 env:
   HOST: "0.0.0.0"
   PORT: "8000"
   OPENGREP_RULES_DIR: "rules"
 
-# -------------------------------------------------
-# External configuration
-# -------------------------------------------------
-config:
-  enable: true
-  MCP_SERVER_URL: ""
-  MARKETPLACE_STATUS_URL: ""
-  AZURE_API_KEY: ""
-  AZURE_API_VERSION: ""
-  AZURE_LLM_NAME: ""
-  AZURE_LLM_URL: ""
+# Dynamic configuration (populated by CI/CD from SSM, GitHub vars, etc.)
+# These values are resolved at deploy time from deploy/values.yaml
+configmap:
+  create: true
+  # The name of the configmap to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: security-agent-env
+  setImmutable: false
+  # Annotations to add to the configmap
+  annotations: {}
+  configmapFromValues:
+    enabled: true
+  configmapContents:
+    MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
+    SERVER_MODE:  "production"
+    LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
 
 # -------------------------------------------------
 # Secrets (optional)
 # -------------------------------------------------
 secrets:
-  enabled: true
-  SCM_TOKEN: ""   # Optional global token (if required)
+  create: true
 
 # -------------------------------------------------
 # Resources
 # -------------------------------------------------
 resources:
   requests:
-    cpu: "25m"
-    memory: "100Mi"
+    cpu: "250m"
+    memory: "512Mi"
   limits:
-    cpu: "50m"
-    memory: "250Mi"
+    cpu: "1"
+    memory: "1Gi"
 
 # -------------------------------------------------
 # Probes
 # -------------------------------------------------
 livenessProbe:
-  enabled: true
-  path: .well-known/agent.json
+  enabled: false
+  path: /.well-known/agent-card.json
   initialDelaySeconds: 30
   periodSeconds: 20
 
 readinessProbe:
-  enabled: true
-  path: .well-known/agent.json
+  enabled: false
+  path: /.well-known/agent-card.json
   initialDelaySeconds: 15
   periodSeconds: 10
 
@@ -99,3 +98,26 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 
+# -------------------------------------------------
+# Autoscaling (HPA)
+# -------------------------------------------------
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# -------------------------------------------------
+# Pod Disruption Budget
+# -------------------------------------------------
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+  # maxUnavailable: 1  # Use either minAvailable or maxUnavailable
+
+# -------------------------------------------------
+# Network Policy
+# -------------------------------------------------
+networkPolicy:
+  enabled: false
