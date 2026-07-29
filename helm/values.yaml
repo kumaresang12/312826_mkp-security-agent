@@ -58,6 +58,7 @@ configmap:
     MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
     SERVER_MODE:  "production"
     LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
+    APP_URL: "{{- .Values.env.APP_URL }}"
 
 # -------------------------------------------------
 # Secrets (optional)
