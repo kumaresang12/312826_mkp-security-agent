@@ -1,92 +1,62 @@
 # =============================================================================
-# CI/CD Workflow: MKP Security Agent - Build and Deploy via Helm
+# Build Workflow: Security Agent
 # =============================================================================
-# Builds the Security Agent Docker image, pushes to ECR, and deploys
-# to EKS using Helm charts via the centralized reusable workflow.
+# Builds the Security Agent Docker image, tests, and publishes artifacts
+# using the new build-once-deploy-many approach.
 #
-# Trigger strategy:
-#   - Push to main/dev: auto-detect environment and deploy
-#   - Push to feat/*/bugfix/*: build only (deploy via manual trigger)
-#   - Manual dispatch: choose environment and force deploy
+# This workflow:
+#   - Builds and tests the application
+#   - Pushes the Docker image to DEV account ECR
+#   - Packages the Helm chart
+#   - Publishes artifacts to S3 for deployment
 #
-# Secrets required (GitHub Environment or Repository):
-#   - MYWD_IV, MYWD_KEY: encryption keys for the agent
-#
-# SSM Parameters expected (under /{environment}/ prefix):
-#   - /riai/keycloak/client_id
-#   - /riai/keycloak/client_secret
-#   - /riai/keycloak/realm
-#   - /riai/keycloak/base_url
+# Deployment is handled separately by deploy-application.yml in 312826_ci-cd.
 # =============================================================================
 
-name: Build and Deploy Security Agent
+name: Build Security Agent
 
 on:
-#   push:
-#     branches:
-#       - main
-#       - dev
-#       - 'feat/**'
-#       - 'fix/**'
-#       - 'hotfix/**'
-#       - 'release/**'
-#   pull_request:
-#     branches: [main, dev]
+  # push:
+  #   branches: [main, dev]
+  #   tags: ['v*']
+  #   paths-ignore: ['**.md', 'docs/**']
+  
+  # pull_request:
+  #   branches: [main, dev]
+  #   paths-ignore: ['**.md', 'docs/**']
+
   workflow_dispatch:
     inputs:
-      environment:
-        description: 'Target environment (e.g., devops11, prod01)'
-        required: true
-        type: string
-      deploy:
-        description: 'Deploy after build'
+      version-override:
+        description: 'Override version (leave empty for auto)'
         required: false
-        type: boolean
-        default: true
+        type: string
+
+  repository_dispatch:
+    types: [build]
 
 permissions:
-  id-token: write
   contents: read
+  id-token: write
   security-events: write
 
 jobs:
-  build-deploy:
-    uses: Accenture-NEU/312826_ci-cd/.github/workflows/py-helm-build-deploy.yml@dev
+  build:
+    name: Build & Publish
+    uses: Accenture-NEU/312826_ci-cd/.github/workflows/py-build-publish.yml@dev
     with:
-      # Environment
-      environment: ${{ inputs.environment || '' }}
-      deploy: ${{ inputs.deploy || false }}
-      caller-ref: ${{ github.ref }}
-      caller-ref-name: ${{ github.ref_name }}
-      pr-number: ${{ github.event.pull_request.number || '' }}
-
-      # Build
+      app-name: security-agent
       ecr-repository: reinvention-ai/security-agent
-      dockerfile: Dockerfile
+      working-directory: '.'
       python-version: '3.11'
       skip-tests: true
-
-      # Helm
-      helm-release-name: security-agent
-      helm-chart-path: ./helm
-      helm-namespace: marketplace
-      helm-custom-values-path: ./helm/security-agent-values.yaml
-      image-values-path: global.securityagent.image
-
-      # SSM Parameters (mapped to global.config.{KEY} Helm paths)
-      ssm-parameters: |
-        KEYCLOAK_CLIENT_ID=/riai/marketplace/keycloak/backend_client_id
-        KEYCLOAK_CLIENT_SECRET=/riai/marketplace/keycloak/backend_client_secret
-        KEYCLOAK_REALM=/riai/keycloak/realm_name
-        KEYCLOAK_BASE_URL=/riai/keycloak/external_url
-        HOST=/riai/marketplace/external_url
-      ssm-fail-on-missing: true
-
-    secrets:
-      # Secrets as JSON — keys are Helm value paths
-      values_secrets: |-
-        {
-          "global.config.MCP_SCM_URL": "${{ secrets.MCP_SCM_URL }}",
-          "global.config.SERVER_MODE": "${{ secrets.SERVER_MODE }}",
-          "global.config.LLM_CONFIG_API": "${{ secrets.LLM_CONFIG_API}}"
-        }
+      lint-paths: 'app auth'
+      deployment-type: helm
+      manifests-path: 'helm/'
+      deploy-values-path: 'deploy/'
+      dockerfile: 'Dockerfile'
+      version-override: ${{ inputs.version-override || github.event.client_payload.version || '' }}
+      caller-ref: ${{ github.event.client_payload.ref || github.ref }}
+      caller-ref-name: ${{ github.event.client_payload.ref_name || github.ref_name }}
+      caller-sha: ${{ github.event.client_payload.sha || github.sha }}
+    secrets: inherit
