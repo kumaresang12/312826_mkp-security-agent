@@ -1,11 +1,27 @@
+{{- if .Values.configmap.create }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "security-agent.fullname" . }}-configmap
+  name: {{ include "security-agent.fullname" . }}
+  {{- with .Values.configmap.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  labels:
+    {{- include "common.labels" . | nindent 4 }}
+{{- if .Values.configmap.setImmutable }}
+{{- if eq .Capabilities.KubeVersion.Major "v1.19" }}
+immutable: true
+{{- else }}
+ {{- fail "Immutable field can be set in a configmap starting from kubernetes version v1.19" }}
+{{- end }}
+{{- end }}
 data:
-  HOST: {{ .Values.env.HOST | quote }}
-  PORT: {{ .Values.env.PORT | quote }}
-  OPENGREP_RULES_DIR: {{ .Values.env.OPENGREP_RULES_DIR | quote }}
-  MCP_SCM_URL: {{.Values.global.config.MCP_SCM_URL | quote }}
-  MARKETPLACE_STATUS_URL: "{{- .Values.global.config.HOST }}-api/validator_status"
-  APP_URL: "{{- .Values.global.config.HOST }}"
+{{- if .Values.configmap.configmapFromValues.enabled }}
+    {{- with .Values.configmap.configmapContents }}
+    {{- range $key, $value := . }}
+    {{- printf "%s: %s" $key (tpl $value $ | quote) | nindent 2 }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}
