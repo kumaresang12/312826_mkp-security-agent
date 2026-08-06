@@ -19,6 +19,7 @@ langchain-mcp-adapters==0.3.1
 mcp>=1.28.0,<2.0.0
 anyio>=3.7.0
 httpx>=0.26.0
+langgraph-checkpoint>=4.1.1
 
 # LLM
 
